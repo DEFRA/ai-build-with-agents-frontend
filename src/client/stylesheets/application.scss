@@ -1,4 +1,7 @@
-@use "govuk-frontend";
+// Defra services not on GOV.UK use Arial, not the GOV.UK font
+@use "govuk-frontend" with (
+  $govuk-font-family: (arial, sans-serif)
+);
 
 @use "variables";
 @use "helpers";

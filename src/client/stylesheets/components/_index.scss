@@ -1,2 +1,8 @@
-// import custom component styles
+// Server-rendered component styles
 @use "heading/heading";
+
+// Styles for the demo's own parts
+@use "layout";
+@use "dialog";
+@use "mission";
+@use "workbench";

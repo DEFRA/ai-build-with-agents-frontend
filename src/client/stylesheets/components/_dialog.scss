@@ -1,0 +1,46 @@
+@use "govuk-frontend" as *;
+@use "../variables/colours" as *;
+
+.app-dialog-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: govuk-spacing(3);
+  background: rgba($app-black, 0.6);
+}
+
+.app-dialog-overlay__stop {
+  position: absolute;
+  top: govuk-spacing(3);
+  right: govuk-spacing(3);
+}
+
+.app-dialog {
+  overflow: auto;
+  width: 100%;
+  max-width: 44rem;
+  max-height: calc(100vh - 6rem);
+  padding: govuk-spacing(4);
+  border-top: 5px solid $app-yellow;
+  background: #ffffff;
+
+  &:focus {
+    outline: 3px solid $govuk-focus-colour;
+  }
+}
+
+.app-dialog__body {
+  margin-bottom: govuk-spacing(3);
+}
+
+.app-back-to-decision {
+  position: fixed;
+  z-index: 900;
+  bottom: govuk-spacing(3);
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+}

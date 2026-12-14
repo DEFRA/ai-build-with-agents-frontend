@@ -1,17 +1,78 @@
 {% extends 'layouts/page.njk' %}
 
-{% block content %}
-  {{ appHeading({
-    text: heading,
-    caption: "ai-build-with-agents-frontend"
-  }) }}
+{% set steps = [
+  { heading: "Describe the problem", text: "Who it's for, what the policy says, what evidence there is, and when to stop if it isn't working." },
+  { heading: "See the plan and the price", text: "Before anything runs, it shows which model each agent will use, the likely cost, and the most it could cost. You choose whether to go ahead." },
+  { heading: "Watch the squad work", text: "Agents for product, policy, design, build and checking each do their part and hand over to the next. Every builder has a separate checker." },
+  { heading: "Decide at each gate", text: "Nothing moves to the next stage until a person has read the evidence and approved it, sent it back, or stopped it." },
+  { heading: "Improve the agents", text: "Each profession builds and tests its own agents in a workbench. An agent gets more freedom only when its test results show it has earned it." }
+] %}
 
-  <div class="govuk-grid-row">
-    <div class="govuk-grid-column-two-thirds">
-      <div class="govuk-body" data-testid="app-page-body">
-        <p></p>
+{% set safeguards = [
+  { heading: "Everything is recorded", text: "Every call, decision and handover goes into a tamper-evident record that can be replayed step by step." },
+  { heading: "Spending is capped", text: "Each mission has a budget, and there are daily and monthly limits. Costs are shown as they happen." },
+  { heading: "Anything can be stopped", text: "Kill switches stop an agent, a model or everything at once, including work already in progress." },
+  { heading: "Agents earn their freedom", text: "No agent moves up a level without a recent run of its tests on the version in use, plus sign-off from the sponsor and the assurance lead." },
+  { heading: "People have the right permissions", text: "Who can run, approve or change things is set per person, and checked on every request." },
+  { heading: "Smaller models where they'll do", text: "Simple work goes to smaller, cheaper models. Larger models are used only where they're needed." }
+] %}
+
+{% block content %}
+  <div class="govuk-grid-row app-hero">
+    <div class="govuk-grid-column-one-half">
+      <h1 class="govuk-heading-xl">A squad of AI agents, with people in charge</h1>
+      <p class="govuk-body-l">Watch AI agents take a problem to a brief, a service design, the rules in code and a working prototype, while a person approves every stage.</p>
+      <div class="govuk-button-group">
+        <a href="/mission" role="button" draggable="false" class="govuk-button govuk-button--start" data-module="govuk-button">Watch a mission</a>
+        <a href="/workbench" role="button" draggable="false" class="govuk-button govuk-button--secondary" data-module="govuk-button">Take the workbench tour</a>
       </div>
+      <p class="govuk-body-s">This demo uses a scripted example. No AI models are called.</p>
+    </div>
+    <div class="govuk-grid-column-one-half">
+      {% if clip %}
+        <figure class="app-clip" data-module="app-clip">
+          <video class="app-clip__video" src="{{ getAssetPath(clip.video) }}" poster="{{ getAssetPath(clip.poster) }}" aria-label="A recording of the mission page" muted loop playsinline preload="metadata"></video>
+          <button type="button" class="govuk-button govuk-button--secondary app-button--small app-clip__toggle" data-clip-toggle hidden>Pause</button>
+          <figcaption class="govuk-body-s">A scripted example: agents hand their work on to each other, and stop at each gate for a person to decide.</figcaption>
+        </figure>
+      {% else %}
+        <figure class="app-clip">
+          <img class="app-clip__image" src="{{ getAssetPath('src/client/images/mission.png') }}" alt="The mission page: five lanes of agents, one per phase, with a gate at the end of each." />
+          <figcaption class="govuk-body-s">A scripted example: agents hand their work on to each other, and stop at each gate for a person to decide.</figcaption>
+        </figure>
+      {% endif %}
     </div>
   </div>
 
+  <h2 class="govuk-heading-l">How it works</h2>
+  <p class="govuk-body">You bring a problem. The agents do the legwork. People make every decision that matters.</p>
+  <ol class="app-numbered-cards">
+    {% for step in steps %}
+      <li class="app-numbered-cards__item">
+        <h3 class="govuk-heading-s">{{ step.heading }}</h3>
+        <p class="govuk-body-s">{{ step.text }}</p>
+      </li>
+    {% endfor %}
+  </ol>
+
+  <h2 class="govuk-heading-l">Safe by design, not as an afterthought</h2>
+  <p class="govuk-body">Every request an agent makes goes through one gateway that the agents can't get around.</p>
+  <dl class="app-figures">
+    <div><dt>16</dt><dd>agents in the squad</dd></div>
+    <div><dt>5</dt><dd>gates where a person decides</dd></div>
+    <div><dt>Every</dt><dd>step recorded and replayable</dd></div>
+  </dl>
+  <ul class="govuk-list app-safeguards">
+    {% for safeguard in safeguards %}
+      <li><strong>{{ safeguard.heading }}</strong> {{ safeguard.text }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2 class="govuk-heading-l">What comes next</h2>
+  <p class="govuk-body">This demo shows how it would work. The service is built in stages on Defra's Core Delivery Platform.</p>
+  <ul class="govuk-list govuk-list--bullet">
+    <li>Live on CDP: real missions and real tests on AI models in Defra's AWS account in London, with Defra sign-in, spending caps, kill switches and the audit record.</li>
+    <li>A pilot: one profession uses the workbench on real work, with real users and the assurance to match.</li>
+    <li>A squad that builds on CDP: the build agents create their prototypes as CDP services, from the same templates as every other Defra service.</li>
+  </ul>
 {% endblock %}

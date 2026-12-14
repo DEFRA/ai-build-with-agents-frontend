@@ -44,7 +44,7 @@ export const config = convict({
   serviceName: {
     doc: 'Applications Service Name',
     format: String,
-    default: 'ai-build-with-agents-frontend'
+    default: 'Build with Agents'
   },
   root: {
     doc: 'Project root',

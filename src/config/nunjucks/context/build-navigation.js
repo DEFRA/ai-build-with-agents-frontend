@@ -1,14 +1,12 @@
+const PAGES = [
+  { text: 'Home', href: '/' },
+  { text: 'Mission', href: '/mission' },
+  { text: 'Workbench tour', href: '/workbench' }
+]
+
 export function buildNavigation(request) {
-  return [
-    {
-      text: 'Home',
-      href: '/',
-      current: request?.path === '/'
-    },
-    {
-      text: 'About',
-      href: '/about',
-      current: request?.path === '/about'
-    }
-  ]
+  return PAGES.map((page) => ({
+    ...page,
+    current: request?.path === page.href
+  }))
 }
