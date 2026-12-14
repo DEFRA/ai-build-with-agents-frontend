@@ -4,7 +4,31 @@
 [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=DEFRA_ai-build-with-agents-frontend&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=DEFRA_ai-build-with-agents-frontend)
 [![Coverage](https://sonarcloud.io/api/project_badges/measure?project=DEFRA_ai-build-with-agents-frontend&metric=coverage)](https://sonarcloud.io/summary/new_code?id=DEFRA_ai-build-with-agents-frontend)
 
-Core delivery platform Node.js Frontend Template.
+Build with Agents is an internal Defra demo of a squad of AI agents taking a problem from a brief to a working prototype, with a person deciding at every stage. It runs on the Core Delivery Platform from the CDP Node.js frontend template.
+
+The demo is scripted. The agents' work was written in advance and no AI models are called, so it needs no secrets, makes no outside requests and stores nothing.
+
+It has three pages:
+
+- `/` explains the idea, with a short recording of a mission.
+- `/mission` runs the scripted mission: agents hand work to each other, the platform gateway checks every call, and a person approves each gate. Its views include the team room, artefacts, the prototype, the trace, the tamper-evident audit record and replay, cost, controls and the register.
+- `/workbench` is a tour of the agent workbench: improve an agent's instructions, test them, publish a new version and ask for more autonomy.
+
+The mission page and the workbench need JavaScript; without it they show the scripted mission and the agent's tests as plain content. This is a recorded exception to progressive enhancement.
+
+To run it locally:
+
+```bash
+nvm use
+npm ci
+SESSION_CACHE_ENGINE=memory npm run dev
+```
+
+Then open http://localhost:3000. `npm test` runs the unit tests with coverage, and `npm run lint` runs ESLint and Stylelint.
+
+Where things are: routes in `src/server/routes/`, the mission in `src/client/javascripts/mission/`, the workbench in `src/client/javascripts/workbench/`, and their data in each folder's `data.js`. Logic modules never touch the page; views are functions that return escaped HTML; `page.js` in each folder handles events and redraws.
+
+The rest of this README is the template's guidance.
 
 - [Requirements](#requirements)
   - [Node.js](#nodejs)

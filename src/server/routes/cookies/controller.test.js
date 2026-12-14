@@ -1,8 +1,13 @@
-import { describe, beforeAll, afterAll, test, expect } from 'vitest'
+import { describe, beforeAll, afterAll, test, expect, vi } from 'vitest'
 import { cookiesModel } from '#/server/routes/cookies/controller.js'
 import * as cheerio from 'cheerio'
 import { createServer } from '../../server.js'
 import { config } from '#/config/config.js'
+
+// These tests cover the analytics choice, which only exists when analytics is set up
+vi.hoisted(() => {
+  process.env.GOOGLE_TAG_MANAGER_KEY = 'GTM-TEST0000'
+})
 
 describe('cookiesModel', () => {
   test('returns analytics radios with no checked when no policy', () => {

@@ -1,2 +1,21 @@
-// Example custom CSS variables
-$app-light-grey: #f8f8f8;
+// Colours from section 3.6 of the design
+
+// Defra green: the darker shade keeps white text at WCAG AA contrast
+$app-defra-green: #008531;
+$app-defra-green-dark: #005a21;
+$app-light-grey: #f3f2f1;
+$app-mid-grey: #b1b4b6;
+$app-dark-grey: #505a5f;
+$app-black: #0b0c0c;
+$app-amber: #b45309;
+$app-red: #d4351c;
+$app-green: #00703c;
+$app-yellow: #ffdd00;
+
+$app-family-colours: (
+  "product": #1d70b8,
+  "policy": #4c2c92,
+  "design": #00703c,
+  "build": #00737a,
+  "oversight": #912b88
+);

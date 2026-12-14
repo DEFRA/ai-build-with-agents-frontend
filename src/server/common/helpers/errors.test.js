@@ -23,7 +23,7 @@ describe('#errors', () => {
     })
 
     expect(result).toEqual(
-      expect.stringContaining('Page not found | ai-build-with-agents-frontend')
+      expect.stringContaining('Page not found | Build with Agents')
     )
     expect(statusCode).toBe(statusCodes.notFound)
   })

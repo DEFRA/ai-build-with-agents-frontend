@@ -1,0 +1,266 @@
+@use "govuk-frontend" as *;
+@use "../variables/colours" as *;
+
+// Components that set their own display must still hide when [hidden] is set
+[hidden] {
+  display: none !important; // stylelint-disable-line declaration-no-important
+}
+
+// Shown only once the page's script is running
+.app-js-only {
+  display: none;
+
+  .govuk-frontend-supported & {
+    display: inline-block;
+  }
+}
+
+.app-button--small {
+  @include govuk-font($size: 16);
+  margin-bottom: 0;
+  padding: govuk-spacing(1) govuk-spacing(2);
+}
+
+.app-link-button {
+  @include govuk-font($size: 19);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $govuk-link-colour;
+  text-decoration: underline;
+  cursor: pointer;
+
+  &:focus {
+    @include govuk-focused-text;
+  }
+}
+
+.app-hero {
+  margin-bottom: govuk-spacing(6);
+}
+
+.app-clip {
+  margin: 0;
+}
+
+.app-clip__video,
+.app-clip__image {
+  display: block;
+  width: 100%;
+  border: 1px solid $app-mid-grey;
+}
+
+.app-numbered-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: govuk-spacing(3);
+  margin: 0 0 govuk-spacing(6);
+  padding: 0;
+  list-style: none;
+  counter-reset: app-step;
+}
+
+.app-numbered-cards__item {
+  padding: govuk-spacing(3);
+  border-top: 4px solid $app-green;
+  background: $app-light-grey;
+  counter-increment: app-step;
+
+  &::before {
+    @include govuk-font($size: 24, $weight: bold);
+    content: counter(app-step);
+    display: block;
+    margin-bottom: govuk-spacing(1);
+  }
+}
+
+.app-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: govuk-spacing(6);
+  margin: 0 0 govuk-spacing(4);
+
+  dt {
+    @include govuk-font($size: 36, $weight: bold);
+  }
+
+  dd {
+    @include govuk-font($size: 16);
+    margin: 0;
+  }
+}
+
+.app-safeguards li {
+  margin-bottom: govuk-spacing(2);
+}
+
+.app-card {
+  margin-bottom: govuk-spacing(4);
+  padding: govuk-spacing(3);
+  border: 1px solid $app-mid-grey;
+  background: #ffffff;
+}
+
+.app-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: govuk-spacing(2);
+  margin-bottom: govuk-spacing(3);
+}
+
+@each $family, $colour in $app-family-colours {
+  .app-family--#{$family} {
+    --app-family-colour: #{$colour};
+  }
+}
+
+.app-scroll {
+  overflow: auto;
+}
+
+.app-scroll--tall {
+  max-height: 32rem;
+}
+
+.app-table--small {
+  @include govuk-font($size: 16);
+}
+
+.app-code {
+  @include govuk-font($size: 16);
+  overflow: auto;
+  max-height: 24rem;
+  padding: govuk-spacing(2);
+  background: $app-light-grey;
+  font-family: monospace;
+  white-space: pre-wrap;
+}
+
+.app-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: govuk-spacing(1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-inline-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: govuk-spacing(2);
+}
+
+.app-toasts {
+  position: fixed;
+  z-index: 1100;
+  right: govuk-spacing(3);
+  bottom: govuk-spacing(3);
+  display: flex;
+  flex-direction: column;
+  gap: govuk-spacing(2);
+  max-width: 24rem;
+}
+
+.app-toast {
+  @include govuk-font($size: 16);
+  padding: govuk-spacing(2) govuk-spacing(3);
+  border-left: 5px solid $app-dark-grey;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba($app-black, 0.25);
+}
+
+.app-toast--success {
+  border-left-color: $app-green;
+}
+
+.app-toast--warning {
+  border-left-color: $app-amber;
+}
+
+.app-toast--error {
+  border-left-color: $app-red;
+}
+
+.app-bar {
+  display: grid;
+  grid-template-columns: 10rem 1fr 5rem;
+  align-items: center;
+  gap: govuk-spacing(2);
+  margin-bottom: govuk-spacing(1);
+}
+
+.app-bar__label {
+  @include govuk-font($size: 16);
+}
+
+.app-bar__track {
+  height: 12px;
+  background: $app-light-grey;
+}
+
+.app-bar__fill {
+  display: block;
+  height: 100%;
+  background: var(--app-family-colour, #{$app-dark-grey});
+}
+
+.app-budget {
+  position: relative;
+  height: 14px;
+  margin: govuk-spacing(2) 0 govuk-spacing(5);
+  background: $app-light-grey;
+}
+
+.app-budget__used {
+  display: block;
+  height: 100%;
+  background: $app-green;
+}
+
+.app-budget--warning .app-budget__used {
+  background: $app-amber;
+}
+
+.app-budget--danger .app-budget__used {
+  background: $app-red;
+}
+
+.app-budget__mark {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: $app-black;
+
+  &::after {
+    @include govuk-font($size: 16);
+    content: attr(data-label);
+    position: absolute;
+    top: 18px;
+    transform: translateX(-50%);
+  }
+}
+
+.app-budget__mark--50 {
+  left: 50%;
+}
+
+.app-budget__mark--75 {
+  left: 75%;
+}
+
+.app-budget__mark--90 {
+  left: 90%;
+}
+
+.app-budget__mark--100 {
+  left: calc(100% - 2px);
+}
+
+.app-tag-list .govuk-tag {
+  max-width: none;
+}

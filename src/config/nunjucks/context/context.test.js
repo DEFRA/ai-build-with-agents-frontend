@@ -68,11 +68,16 @@ describe('context and cache', () => {
             },
             {
               current: false,
-              text: 'About',
-              href: '/about'
+              text: 'Mission',
+              href: '/mission'
+            },
+            {
+              current: false,
+              text: 'Workbench tour',
+              href: '/workbench'
             }
           ],
-          serviceName: 'ai-build-with-agents-frontend',
+          serviceName: 'Build with Agents',
           serviceUrl: '/'
         })
       })
@@ -157,11 +162,16 @@ describe('context and cache', () => {
             },
             {
               current: false,
-              text: 'About',
-              href: '/about'
+              text: 'Mission',
+              href: '/mission'
+            },
+            {
+              current: false,
+              text: 'Workbench tour',
+              href: '/workbench'
             }
           ],
-          serviceName: 'ai-build-with-agents-frontend',
+          serviceName: 'Build with Agents',
           serviceUrl: '/'
         })
       })

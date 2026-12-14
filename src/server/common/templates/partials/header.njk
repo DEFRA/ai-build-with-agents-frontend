@@ -1,0 +1,10 @@
+{# The Defra header, as Defra's design standards ask of internal services. It is not the GOV.UK header: the crown and GOV.UK link are only for services on GOV.UK. #}
+<header class="app-header">
+  <div class="govuk-width-container app-header__container">
+    <div class="app-header__logo">
+      <img class="app-header__crest" src="{{ getAssetPath('src/client/images/defra-crest-white.svg') }}" alt="" width="40" height="33">
+      <span class="app-header__organisation">Department for Environment<br>Food &amp; Rural Affairs</span>
+    </div>
+    <a href="/" class="app-header__service-name">{{ serviceName }}</a>
+  </div>
+</header>

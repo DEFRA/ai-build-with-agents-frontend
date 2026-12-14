@@ -1,0 +1,35 @@
+{% extends 'layouts/page.njk' %}
+
+{% block content %}
+  <h1 class="govuk-heading-l">Agent workbench</h1>
+  <p class="govuk-body-l">Each profession builds and looks after its own agents. Write an agent's instructions, test it, publish it, and ask for more autonomy when the tests show it has earned it.</p>
+  <div class="govuk-inset-text">This tour uses pre-set answers. In the live service, tests run on real AI models, and the two approvals must come from two different people.</div>
+
+  <div class="app-workbench" data-module="app-workbench">
+    <button type="button" class="govuk-button govuk-button--secondary app-js-only" data-action="reset-tour">Start the tour again</button>
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-one-third app-workbench__list">
+        <div data-filters></div>
+        <div data-agent-list></div>
+      </div>
+      <div class="govuk-grid-column-two-thirds" data-agent-page>
+        {# Shown until the tour starts, and to anyone without JavaScript #}
+        <p class="govuk-body">The tour needs JavaScript. Here is the agent it follows.</p>
+        <h2 class="govuk-heading-m">{{ agent.name }}</h2>
+        <p class="govuk-body">{{ agent.role }}</p>
+        <h3 class="govuk-heading-s">Its instructions (version 1)</h3>
+        <p class="govuk-body">{{ agent.startingInstructions }}</p>
+        <h3 class="govuk-heading-s">Its tests</h3>
+        <dl class="govuk-summary-list">
+          {% for test in tests %}
+            <div class="govuk-summary-list__row">
+              <dt class="govuk-summary-list__key">{{ test.name }}</dt>
+              <dd class="govuk-summary-list__value">{{ test.input }}<br><span class="govuk-body-s">{{ test.checks | join("; ") }}</span></dd>
+            </div>
+          {% endfor %}
+        </dl>
+      </div>
+    </div>
+    <div class="app-toasts" data-toasts aria-live="polite"></div>
+  </div>
+{% endblock %}

@@ -1,7 +1,7 @@
 import { createServer } from '#/server/server.js'
 import { statusCodes } from '#/server/common/constants/status-codes.js'
 
-describe('#aboutController', () => {
+describe('#accessibilityController', () => {
   let server
 
   beforeAll(async () => {
@@ -13,13 +13,13 @@ describe('#aboutController', () => {
     await server.stop({ timeout: 0 })
   })
 
-  test('Should provide expected response', async () => {
+  test('Should show the accessibility statement', async () => {
     const { result, statusCode } = await server.inject({
       method: 'GET',
-      url: '/about'
+      url: '/accessibility'
     })
 
-    expect(result).toEqual(expect.stringContaining('About |'))
     expect(statusCode).toBe(statusCodes.ok)
+    expect(result).toEqual(expect.stringContaining('Accessibility statement |'))
   })
 })
